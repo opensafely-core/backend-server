@@ -16,7 +16,7 @@ jobs:
     steps:
     - name: Install lint dependencies
       run: sudo apt-get install -y shellcheck
-    - uses: opensafely-core/setup-action@1f93a08c6e31a75b0908fcac5d25c2cf729c31f2 # v1
+    - uses: opensafely-core/setup-action@fc0f6e03d1a6fe8c53ff686b310dd08be072b8c8 # v1.9.0
       with:
         install-just: true
     - name: Checkout
@@ -38,7 +38,7 @@ jobs:
       with:
         channel: 5.21/stable
     - name: Setup just
-      uses: opensafely-core/setup-action@1f93a08c6e31a75b0908fcac5d25c2cf729c31f2 # v1
+      uses: opensafely-core/setup-action@fc0f6e03d1a6fe8c53ff686b310dd08be072b8c8 # v1.9.0
       with:
         install-just: true
     - name: Checkout
