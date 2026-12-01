@@ -53,6 +53,15 @@ net.ipv4.ip_unprivileged_port_start = 0
 EOF
 sysctl -w net.ipv4.ip_unprivileged_port_start=0 >/dev/null"
 
+# LXD publishes this VM by archiving its filesystem, then CI unpacks that
+# archive to create each test container. Docker can put a special device file
+# in /var/lib/docker while it runs; the nested CI environment cannot recreate
+# that file during unpacking. Docker's data directory is only runtime state, so
+# stop Docker and remove it before publishing. Docker creates a fresh directory
+# when a test container starts.
+lxc_env systemctl stop docker.service docker.socket || true
+lxc_env rm -rf /var/lib/docker
+
 # preload ehrql:v1
 #lxc exec "$name" -- docker pull ghcr.io/opensafely-core/ehrql:v1
 
