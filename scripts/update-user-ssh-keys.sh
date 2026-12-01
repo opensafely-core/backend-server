@@ -23,7 +23,8 @@ else
     # note: a quirk of the github ssh api here is that a non-existent user
     # returns an empty 200 response. Which is handy here for using with test
     # users
-    curl --silent --fail "https://github-proxy.opensafely.org/$user.keys" >> "$tmp"
+    curl --silent --show-error --fail --retry 3 --retry-delay 2 \
+        "https://github-proxy.opensafely.org/$user.keys" >> "$tmp"
 fi
 
 # ensure .ssh directory exists
