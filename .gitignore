@@ -5,4 +5,4 @@
 tests/backends/*.log
 tests/*.log
 .test-image
-tests/keys/testuser*
+tests/keys/**/testuser*

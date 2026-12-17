@@ -31,9 +31,9 @@ testuser-key:
   #!/usr/bin/env bash
   set -euo pipefail
 
-  test -e keys/testuser && exit 0
+  test -e keys/test/testuser && exit 0
   ssh-keygen -t ed25519 -N "" -C testuser -f keys/testuser.key
-  mv keys/testuser.key.pub keys/testuser
+  mv keys/testuser.key.pub keys/test/testuser
 
 # run all tests
 test: build
@@ -54,4 +54,4 @@ run_test target: build
 
 # remove temporary files relating to tests
 clean:
-    rm -rf keys/testuser keys/testuser.key .test-image
+    rm -rf keys/test/testuser keys/testuser.key .test-image

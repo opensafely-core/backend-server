@@ -5,7 +5,7 @@ set -euo pipefail
 
 # Test install scripts
 ./scripts/install.sh
-./scripts/update-users.sh developers
+./scripts/update-users.sh test
 
 # run again to test idempotency
 ./scripts/install.sh
