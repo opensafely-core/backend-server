@@ -32,12 +32,12 @@ ssh-keygen -t ed25519
 
 Accept the default file location, and enter your passphrase.
 
-You will need copy the contents of `~/.ssh/id_ed25519.pub`, and submit a PR to
+You will need to copy the contents of `~/.ssh/id_ed25519.pub`, and submit a PR to
 https://github.com/opensafely-core/backend-server/ which adds the contents of
-the above public key file to a file `./keys/<your github username>` in that
+the above public key file to a file `./keys/tpp/<your github username>` in that
 repository.
 
-Third, you need to ensure your github username is listed in the [developers file](https://github.com/opensafely-core/backend-server/blob/main/developers), as this is the master user account list.
+Third, you need to ensure your github username is listed in the [developers file](https://github.com/opensafely-core/backend-server/blob/main/developers), as this is the core user account list.
 
 Once this is merged, ask someone who already has access to update the
 backend as
