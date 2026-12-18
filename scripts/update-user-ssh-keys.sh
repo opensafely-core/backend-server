@@ -2,6 +2,7 @@
 set -euo pipefail
 
 user=$1
+backend=$2
 TEST=${TEST:-}
 
 # generate clean authorized_keys file from current sources list. This
@@ -9,8 +10,8 @@ TEST=${TEST:-}
 tmp=$(mktemp)
 
 # start with explicit keys from this repo
-if test -f "keys/$user"; then
-    cat "keys/$user" > "$tmp"
+if test -f "keys/$backend/$user"; then
+    cat "keys/$backend/$user" > "$tmp"
 fi
 
 # ensure .ssh directory exists

@@ -16,6 +16,9 @@ just -f ~opensafely/jobrunner/justfile start
 # run again to check for idempotency
 just manage
 
+# test for ssh keys
+grep -q rebkwok@test.opensafely.org ~rebkwok/.ssh/authorized_keys
+
 # override developers field to be able to disable user
 # user must exist, using test author :shrug:
 developers=/dev/null just disable-user evansd
